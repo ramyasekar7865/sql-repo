@@ -1,0 +1,61 @@
+mysql> create database student;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> use student;
+Database changed
+mysql> create table student(s.id int,name varchar(30),email varchar(30),department varchar(40),location varchar(40));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.id int,name varchar(30),email varchar(30),department varchar(40),location varch' at line 1
+mysql> create table student(sid int,name varchar(30),email varchar(30),department varchar(40),location varchar(40));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into student values((1,"Ram","ram@gmail.com","BCA","Chennai"),(2,"Kala","kala@gmail.com","BSC.maths","Coimbatore"),(3,"Mala","mala@gmail.com","BSC.IT","Trichy"),(4,"Vimala","vimala@gmail.com","B.Com","Coimbatore"),(5,"Raja","raja@gmail.com","B.Com","Chennai"),(6,"Kumar","kumar@gmail.com","BSC.Physics","Bangalore"),(7,"Meenu","meenu@gmail.com","BSC.IT","Hydrabad"),(8,"Kanna","kanna@gmail.com","BCA","Coimbatore"),(9,"Priya","priya@gmail.com","BSC.maths","Chennai"),(10,"Sasi","sasi@gmail.com","BCA","Trichy"));
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> ^C
+mysql> INSERT INTO student VALUES
+    -> (1,"Ram","ram@gmail.com","BCA","Chennai"),
+    -> (2,"Kala","kala@gmail.com","BSC.maths","Coimbatore"),
+    -> (3,"Mala","mala@gmail.com","BSC.IT","Trichy"),
+    -> (4,"Vimala","vimala@gmail.com","B.Com","Coimbatore"),
+    -> (5,"Raja","raja@gmail.com","B.Com","Chennai"),
+    -> (6,"Kumar","kumar@gmail.com","BSC.Physics","Bangalore"),
+    -> (7,"Meenu","meenu@gmail.com","BSC.IT","Hyderabad"),
+    -> (8,"Kanna","kanna@gmail.com","BCA","Coimbatore"),
+    -> (9,"Priya","priya@gmail.com","BSC.maths","Chennai"),
+    -> (10,"Sasi","sasi@gmail.com","BCA","Trichy");
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> update student set email="malavinoth@gmail.com" where sid=3;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update student set location="Coimbatore" where sid=5;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update student set department="BCA" where sid=7;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from student where sid=9;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from student;
++------+--------+----------------------+-------------+------------+
+| sid  | name   | email                | department  | location   |
++------+--------+----------------------+-------------+------------+
+|    1 | Ram    | ram@gmail.com        | BCA         | Chennai    |
+|    2 | Kala   | kala@gmail.com       | BSC.maths   | Coimbatore |
+|    3 | Mala   | malavinoth@gmail.com | BSC.IT      | Trichy     |
+|    4 | Vimala | vimala@gmail.com     | B.Com       | Coimbatore |
+|    5 | Raja   | raja@gmail.com       | B.Com       | Coimbatore |
+|    6 | Kumar  | kumar@gmail.com      | BSC.Physics | Bangalore  |
+|    7 | Meenu  | meenu@gmail.com      | BCA         | Hyderabad  |
+|    8 | Kanna  | kanna@gmail.com      | BCA         | Coimbatore |
+|   10 | Sasi   | sasi@gmail.com       | BCA         | Trichy     |
++------+--------+----------------------+-------------+------------+
+9 rows in set (0.01 sec)
+
+mysql> notee student;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'notee student' at line 1
+mysql> Terminal close -- exit!

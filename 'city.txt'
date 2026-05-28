@@ -1,0 +1,86 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sample             |
+| soports            |
+| sports             |
+| sys                |
+| world              |
++--------------------+
+9 rows in set (0.05 sec)
+
+mysql> create database city;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use city;
+Database changed
+mysql> create table city(id number,name varchar(17),countrycode varchar(3),District varchar(20),Population number);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'number,name varchar(17),countrycode varchar(3),District varchar(20),Population n' at line 1
+mysql> CREATE TABLE city (
+    ->     id INT PRIMARY KEY,
+    ->     name VARCHAR(17),
+    ->     countrycode CHAR(3),
+    ->     district VARCHAR(20),
+    ->     population BIGINT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> insert into city values(1,"New York City","USA","Manhattan",150000),(2,"Los Angeles","USA","Hollywood",100000),(3,"San Feancisco","USA","Mission District",120000),(4,"Chicago","USA","The Loop",90000),(1661,"New Orleans","USA","French Quater",105000);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from city;
++------+---------------+-------------+------------------+------------+
+| id   | name          | countrycode | district         | population |
++------+---------------+-------------+------------------+------------+
+|    1 | New York City | USA         | Manhattan        |     150000 |
+|    2 | Los Angeles   | USA         | Hollywood        |     100000 |
+|    3 | San Feancisco | USA         | Mission District |     120000 |
+|    4 | Chicago       | USA         | The Loop         |      90000 |
+| 1661 | New Orleans   | USA         | French Quater    |     105000 |
++------+---------------+-------------+------------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from city where population>100000;
++------+---------------+-------------+------------------+------------+
+| id   | name          | countrycode | district         | population |
++------+---------------+-------------+------------------+------------+
+|    1 | New York City | USA         | Manhattan        |     150000 |
+|    3 | San Feancisco | USA         | Mission District |     120000 |
+| 1661 | New Orleans   | USA         | French Quater    |     105000 |
++------+---------------+-------------+------------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from city where name>120000;
+Empty set, 5 warnings (0.00 sec)
+
+mysql> select name from city where population>120000;
++---------------+
+| name          |
++---------------+
+| New York City |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select id from city where id=1661;
++------+
+| id   |
++------+
+| 1661 |
++------+
+1 row in set (0.00 sec)
+
+mysql> select * from city where id=1661;
++------+-------------+-------------+---------------+------------+
+| id   | name        | countrycode | district      | population |
++------+-------------+-------------+---------------+------------+
+| 1661 | New Orleans | USA         | French Quater |     105000 |
++------+-------------+-------------+---------------+------------+
+1 row in set (0.00 sec)
+
+mysql> notee;

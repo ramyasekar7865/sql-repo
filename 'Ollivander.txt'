@@ -1,0 +1,141 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| city               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sample             |
+| soports            |
+| sports             |
+| station            |
+| sys                |
+| world              |
++--------------------+
+11 rows in set (0.00 sec)
+
+mysql> create database ollivander;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use ollivander;
+Database changed
+mysql> create table ollivander(id int,wand_core varchar(30),price int,created_by varchar(50),used_by(50),wand_type varchar(10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(50),wand_type varchar(10)' at line 1
+mysql> create table ollivander(id int,wand_core varchar(30),price int,created_by varchar(50),used_by varchar(50),wand_type varchar(10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table ollivander(id int,wand_core varchar(30),price int,created_by varchar(50),used_by varchar(50),wand_type varchar(10);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> create table ollivander(id int,wand_core varchar(30),price int,created_by varchar(50),used_by varchar(50),wand_type varchar(10));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> show tables;
++----------------------+
+| Tables_in_ollivander |
++----------------------+
+| ollivander           |
++----------------------+
+1 row in set (0.01 sec)
+
+mysql> desc ollivander;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| id         | int         | YES  |     | NULL    |       |
+| wand_core  | varchar(30) | YES  |     | NULL    |       |
+| price      | int         | YES  |     | NULL    |       |
+| created_by | varchar(50) | YES  |     | NULL    |       |
+| used_by    | varchar(50) | YES  |     | NULL    |       |
+| wand_type  | varchar(10) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> insert into ollivander values(1,"Phoenix Feather",5000,"Garrick ollivander","Harry potter","Non-evil"),(2,"Dragon heart string",8000,"Garrick ollivaner","Hermione Granger","Non-evil"),(3,"Dragon heart string",9000,"Garrick ollivander","Voldemort","Evil"),(4,"Unicorn hair",6000,"Gregorovitch","Viktor krum","Non-evil"),(5,"Phoenix Feather",5000,"Garrick ollivander","Harry potter","Non-evil");
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from ollivander;
++------+---------------------+-------+--------------------+------------------+-----------+
+| id   | wand_core           | price | created_by         | used_by          | wand_type |
++------+---------------------+-------+--------------------+------------------+-----------+
+|    1 | Phoenix Feather     |  5000 | Garrick ollivander | Harry potter     | Non-evil  |
+|    2 | Dragon heart string |  8000 | Garrick ollivaner  | Hermione Granger | Non-evil  |
+|    3 | Dragon heart string |  9000 | Garrick ollivander | Voldemort        | Evil      |
+|    4 | Unicorn hair        |  6000 | Gregorovitch       | Viktor krum      | Non-evil  |
+|    5 | Phoenix Feather     |  5000 | Garrick ollivander | Harry potter     | Non-evil  |
++------+---------------------+-------+--------------------+------------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from ollivander where created_by="Garrick ollivander";
++------+---------------------+-------+--------------------+--------------+-----------+
+| id   | wand_core           | price | created_by         | used_by      | wand_type |
++------+---------------------+-------+--------------------+--------------+-----------+
+|    1 | Phoenix Feather     |  5000 | Garrick ollivander | Harry potter | Non-evil  |
+|    3 | Dragon heart string |  9000 | Garrick ollivander | Voldemort    | Evil      |
+|    5 | Phoenix Feather     |  5000 | Garrick ollivander | Harry potter | Non-evil  |
++------+---------------------+-------+--------------------+--------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select Distinct used_by from ollivander where wand_core="Dragon heart string";
++------------------+
+| used_by          |
++------------------+
+| Hermione Granger |
+| Voldemort        |
++------------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from ollivander where wand_type="Non-evil";
++------+---------------------+-------+--------------------+------------------+-----------+
+| id   | wand_core           | price | created_by         | used_by          | wand_type |
++------+---------------------+-------+--------------------+------------------+-----------+
+|    1 | Phoenix Feather     |  5000 | Garrick ollivander | Harry potter     | Non-evil  |
+|    2 | Dragon heart string |  8000 | Garrick ollivaner  | Hermione Granger | Non-evil  |
+|    4 | Unicorn hair        |  6000 | Gregorovitch       | Viktor krum      | Non-evil  |
+|    5 | Phoenix Feather     |  5000 | Garrick ollivander | Harry potter     | Non-evil  |
++------+---------------------+-------+--------------------+------------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT created_by, COUNT(*) 
+    -> FROM ollivander
+    -> GROUP BY created_by
+    -> HAVING COUNT(*) > 1;
++--------------------+----------+
+| created_by         | COUNT(*) |
++--------------------+----------+
+| Garrick ollivander |        3 |
++--------------------+----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT created_by, COUNT(*) 
+    -> FROM ollivander
+    -> GROUP BY created_by;
++--------------------+----------+
+| created_by         | COUNT(*) |
++--------------------+----------+
+| Garrick ollivander |        3 |
+| Garrick ollivaner  |        1 |
+| Gregorovitch       |        1 |
++--------------------+----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT created_by, COUNT(*) AS non_evil_wands
+    -> FROM ollivander
+    -> WHERE wand_type = 'Non_Evil'
+    -> GROUP BY created_by
+    -> HAVING COUNT(*) >= 1;
+Empty set (0.00 sec)
+
+mysql> SELECT wand_core, AVG(price) AS avg_price
+    -> FROM ollivander
+    -> GROUP BY wand_core
+    -> HAVING AVG(price) > 6000;
++---------------------+-----------+
+| wand_core           | avg_price |
++---------------------+-----------+
+| Dragon heart string | 8500.0000 |
++---------------------+-----------+
+1 row in set (0.00 sec)
+
+mysql> notee;

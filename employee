@@ -1,0 +1,57 @@
+mysql> create database employee;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> use employee;
+Database changed
+mysql> create table employee(eid int,name varchar(30),role varchar(40),DOJ varchar(50),location varchar(40));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> insert into employee values(1,"Ram","software engineer","3/5/2025","Chennai"),
+    -> (2,"Kala","programmer","20/9/2025","Coimbatore"),
+    -> (3,"Mala","technical analyst","3/12/2025","Trichy"),
+    -> (4,"Vimala","network developer","31/5/2025","Coimbatore"),
+    -> (5,"Raja","programme analyst","12/12/2025","Bangalore"),
+    -> (6,"Kumar","software developer","4/3/2025","Chennai"),
+    -> (7,"Meenu","software developer","7/10/2025","Chennai"),
+    -> (8,"Kanna","Ai engineer","3/8/2025","Hydrabad"),
+    -> (9,"Priya","technical analyst","13/6/2025","Chennai"),
+    -> (10,"Sasi","software developer","31/5/2025","Chennai");
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> update student role="programmer analyst" where eid=2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '="programmer analyst" where eid=2' at line 1
+mysql> update employee role="programmer analyst" where eid=2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '="programmer analyst" where eid=2' at line 1
+mysql> update employee set role="programmer analyst" where eid=2;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update employee set location="Coimbatore" where role="software developer";
+Query OK, 3 rows affected (0.02 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> update employee set DOJ="8/10/2025" where eid=7;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from employee where eid=6;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from employee;
++------+--------+--------------------+------------+------------+
+| eid  | name   | role               | DOJ        | location   |
++------+--------+--------------------+------------+------------+
+|    1 | Ram    | software engineer  | 3/5/2025   | Chennai    |
+|    2 | Kala   | programmer analyst | 20/9/2025  | Coimbatore |
+|    3 | Mala   | technical analyst  | 3/12/2025  | Trichy     |
+|    4 | Vimala | network developer  | 31/5/2025  | Coimbatore |
+|    5 | Raja   | programme analyst  | 12/12/2025 | Bangalore  |
+|    7 | Meenu  | software developer | 8/10/2025  | Coimbatore |
+|    8 | Kanna  | Ai engineer        | 3/8/2025   | Hydrabad   |
+|    9 | Priya  | technical analyst  | 13/6/2025  | Chennai    |
+|   10 | Sasi   | software developer | 31/5/2025  | Coimbatore |
++------+--------+--------------------+------------+------------+
+9 rows in set (0.00 sec)
+
+mysql> notee;

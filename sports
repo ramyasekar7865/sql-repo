@@ -1,0 +1,422 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sample             |
+| soports            |
+| sports             |
+| sys                |
+| world              |
++--------------------+
+9 rows in set (0.01 sec)
+
+mysql> use sports;
+Database changed
+mysql> show tables;
++------------------+
+| Tables_in_sports |
++------------------+
+| academy          |
++------------------+
+1 row in set (0.01 sec)
+
+mysql> desc academy;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| couch_id     | int         | NO   | PRI | NULL    |       |
+| couch_name   | varchar(20) | YES  |     | NULL    |       |
+| academy_name | varchar(70) | YES  |     | NULL    |       |
+| academy_id   | int         | YES  |     | NULL    |       |
+| coach_mob    | bigint      | YES  |     | NULL    |       |
+| coach_email  | varchar(30) | YES  |     | NULL    |       |
+| sport_skills | varchar(50) | YES  |     | NULL    |       |
+| experience   | varchar(30) | YES  |     | NULL    |       |
+| location     | varchar(30) | YES  |     | NULL    |       |
+| achievements | varchar(50) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> ^C
+mysql> insert into academy values (101,"Mani","Sri krishna",1001,4678959444,"mani@gmail.com","Cricket",5 yrs,"Chennai","Ranji"),
+    -> (102,"Vimal","Ssvm",1002,1234567891,"vimal@gmail.com","Football",5 yrs,"Hydrabad","Johan cruyff"),
+    -> (103,"Kanmani","Bharadhiyar university",1003,7878959444,"kanmani@gmail.com","Basketball",5 yrs,"Bangalore","Red Auerbach Trophy"),
+    -> (104,"Mala","Karpagam university",1004,4646959444,"mala@gmail.com","Cricket",5 yrs,"Chennai","Dronacharya Award"),
+    -> (105,"Kala","Rathnam institutions",1005,4678955444,"kala@gmail.com","Volleyball",5 yrs,"Coimbatore","Dronacharya Award"),
+    -> (106,"Rani","Govt arts college",1006,4678959489,"rani@gmail.com","Football",5 yrs,"Trichy","AFCA"),
+    -> (107,"Ravi","Sri krishna",1007,4678959432,"ravi@gmail.com","Cricket",5 yrs,"Coimbatore","TNPL"),
+    -> (108,"Kanna","Ssvm",1008,4678954567,"kanna@gmail.com","Basketball",5 yrs,"Chennai","Naismith College Coach of the Year"),
+    -> (109,"Vimala","Vidya vikas",1009,46789594112,"vimala@gmail.com","Cricket",5 yrs,"Hydrabad","Ranji"),
+    -> (110,"Kani","Ramakrishna college",1010,4678958764,"kani@gmail.com","Football",5 yrs,"Bangalore","UEFA").
+    -> 
+    -> 
+    -> 
+    -> notee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'yrs,"Chennai","Ranji"),
+(102,"Vimal","Ssvm",1002,1234567891,"vimal@gmail.com","F' at line 1
+mysql> insert into academy values(101,"Mani","Sri krishna",1001,4678959444,"mani@gmail.com","Cricket",5-years,"Chennai","Ranji"),(102,"Vimal","Ssvm",1002,1234567891,"vimal@gmail.com","Football",7-years,"Hydrabad","Johan cruyff"),(103,"Kanmani","Bharadhiyar university",1003,7878959444,"kanmani@gmail.com","Basketball",15-years,"Bangalore","Red Auerbach Trophy"),(104,"Mala","Karpagam university",1004,4646959444,"mala@gmail.com","Cricket",10-years,"Chennai","Dronacharya Award"),(105,"Kala","Rathnam institutions",1005,4678955444,"kala@gmail.com","Volleyball",7-years,"Coimbatore","Dronacharya Award"),(106,"Rani","Govt arts college",1006,4678959489,"rani@gmail.com","Football",12-years,"Trichy","AFCA"),(107,"Ravi","Sri krishna",1007,4678959432,"ravi@gmail.com","Cricket",9-years,"Coimbatore","TNPL"),(108,"Kanna","Ssvm",1008,4678954567,"kanna@gmail.com","Basketball",5-years,"Chennai","Naismith College Coach of the Year"),(109,"Vimala","Vidya vikas",1009,46789594112,"vimala@gmail.com","Cricket",7-years,"Hydrabad","Ranji"),(110,"Kani","Ramakrishna college",1010,4678958764,"kani@gmail.com","Football",9-years,"Bangalore","UEFA").
+    -> select * from sports;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.
+select * from sports' at line 1
+mysql> select * from academy;
+Empty set (0.02 sec)
+
+mysql> notee;
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sample             |
+| soports            |
+| sports             |
+| sys                |
+| world              |
++--------------------+
+9 rows in set (0.01 sec)
+
+mysql> use sports;
+Database changed
+mysql> desc academy;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| couch_id     | int         | NO   | PRI | NULL    |       |
+| couch_name   | varchar(20) | YES  |     | NULL    |       |
+| academy_name | varchar(70) | YES  |     | NULL    |       |
+| academy_id   | int         | YES  |     | NULL    |       |
+| coach_mob    | bigint      | YES  |     | NULL    |       |
+| coach_email  | varchar(30) | YES  |     | NULL    |       |
+| sport_skills | varchar(50) | YES  |     | NULL    |       |
+| experience   | varchar(30) | YES  |     | NULL    |       |
+| location     | varchar(30) | YES  |     | NULL    |       |
+| achievements | varchar(50) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+10 rows in set (0.01 sec)
+
+mysql> insert into academy values(101,"Mani","Sri krishna",1001,4678959444,"mani@gmail.com","Cricket",5-years,"Chennai","Ranji"),(102,"Vimal","Ssvm",1002,1234567891,"vimal@gmail.com","Football",7-years,"Hydrabad","Johan cruyff"),(103,"Kanmani","Bharadhiyar university",1003,7878959444,"kanmani@gmail.com","Basketball",15-years,"Bangalore","Red Auerbach Trophy"),(104,"Mala","Karpagam university",1004,4646959444,"mala@gmail.com","Cricket",10-years,"Chennai","Dronacharya Award"),(105,"Kala","Rathnam institutions",1005,4678955444,"kala@gmail.com","Volleyball",7-years,"Coimbatore","Dronacharya Award"),(106,"Rani","Govt arts college",1006,4678959489,"rani@gmail.com","Football",12-years,"Trichy","AFCA"),(107,"Ravi","Sri krishna",1007,4678959432,"ravi@gmail.com","Cricket",9-years,"Coimbatore","TNPL"),(108,"Kanna","Ssvm",1008,4678954567,"kanna@gmail.com","Basketball",5-years,"Chennai","Naismith College Coach of the Year"),(109,"Vimala","Vidya vikas",1009,46789594112,"vimala@gmail.com","Cricket",7-years,"Hydrabad","Ranji"),(110,"Kani","Ramakrishna college",1010,4678958764,"kani@gmail.com","Football",9-years,"Bangalore","UEFA").
+    -> select * from academy;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.
+select * from academy' at line 1
+mysql> insert into academy values(101,"Mani","Sri krishna",1001,4678959444,"mani@gmail.com","Cricket",5-years,"Chennai","Ranji"),(102,"Vimal","Ssvm",1002,1234567891,"vimal@gmail.com","Football",7-years,"Hydrabad","Johan cruyff"),(103,"Kanmani","Bharadhiyar university",1003,7878959444,"kanmani@gmail.com","Basketball",15-years,"Bangalore","Red Auerbach Trophy"),(104,"Mala","Karpagam university",1004,4646959444,"mala@gmail.com","Cricket",10-years,"Chennai","Dronacharya Award"),(105,"Kala","Rathnam institutions",1005,4678955444,"kala@gmail.com","Volleyball",7-years,"Coimbatore","Dronacharya Award"),(106,"Rani","Govt arts college",1006,4678959489,"rani@gmail.com","Football",12-years,"Trichy","AFCA"),(107,"Ravi","Sri krishna",1007,4678959432,"ravi@gmail.com","Cricket",9-years,"Coimbatore","TNPL"),(108,"Kanna","Ssvm",1008,4678954567,"kanna@gmail.com","Basketball",5-years,"Chennai","Naismith College Coach of the Year"),(109,"Vimala","Vidya vikas",1009,46789594112,"vimala@gmail.com","Cricket",7-years,"Hydrabad","Ranji"),(110,"Kani","Ramakrishna college",1010,4678958764,"kani@gmail.com","Football",9-years,"Bangalore","UEFA");
+ERROR 1054 (42S22): Unknown column 'years' in 'field list'
+mysql> insert into academy values(101,"Mani","Sri krishna",1001,4678959444,"mani@gmail.com","Cricket","5-years","Chennai","Ranji"),(102,"Vimal","Ssvm",1002,1234567891,"vimal@gmail.com","Football","7-years","Hydrabad","Johan cruyff"),(103,"Kanmani","Bharadhiyar university",1003,7878959444,"kanmani@gmail.com","Basketball","15-years","Bangalore","Red Auerbach Trophy"),(104,"Mala","Karpagam university",1004,4646959444,"mala@gmail.com","Cricket","10-years","Chennai","Dronacharya Award"),(105,"Kala","Rathnam institutions",1005,4678955444,"kala@gmail.com","Volleyball","7-years","Coimbatore","Dronacharya Award"),(106,"Rani","Govt arts college",1006,4678959489,"rani@gmail.com","Football","12-years","Trichy","AFCA"),(107,"Ravi","Sri krishna",1007,4678959432,"ravi@gmail.com","Cricket","9-years","Coimbatore","TNPL"),(108,"Kanna","Ssvm",1008,4678954567,"kanna@gmail.com","Basketball","5-years","Chennai","Naismith College Coach of the Year"),(109,"Vimala","Vidya vikas",1009,46789594112,"vimala@gmail.com","Cricket","7-years","Hydrabad","Ranji"),(110,"Kani","Ramakrishna college",1010,4678958764,"kani@gmail.com","Football","9-years","Bangalore","UEFA");
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from academy;
++----------+------------+------------------------+------------+-------------+-------------------+--------------+------------+------------+------------------------------------+
+| couch_id | couch_name | academy_name           | academy_id | coach_mob   | coach_email       | sport_skills | experience | location   | achievements                       |
++----------+------------+------------------------+------------+-------------+-------------------+--------------+------------+------------+------------------------------------+
+|      101 | Mani       | Sri krishna            |       1001 |  4678959444 | mani@gmail.com    | Cricket      | 5-years    | Chennai    | Ranji                              |
+|      102 | Vimal      | Ssvm                   |       1002 |  1234567891 | vimal@gmail.com   | Football     | 7-years    | Hydrabad   | Johan cruyff                       |
+|      103 | Kanmani    | Bharadhiyar university |       1003 |  7878959444 | kanmani@gmail.com | Basketball   | 15-years   | Bangalore  | Red Auerbach Trophy                |
+|      104 | Mala       | Karpagam university    |       1004 |  4646959444 | mala@gmail.com    | Cricket      | 10-years   | Chennai    | Dronacharya Award                  |
+|      105 | Kala       | Rathnam institutions   |       1005 |  4678955444 | kala@gmail.com    | Volleyball   | 7-years    | Coimbatore | Dronacharya Award                  |
+|      106 | Rani       | Govt arts college      |       1006 |  4678959489 | rani@gmail.com    | Football     | 12-years   | Trichy     | AFCA                               |
+|      107 | Ravi       | Sri krishna            |       1007 |  4678959432 | ravi@gmail.com    | Cricket      | 9-years    | Coimbatore | TNPL                               |
+|      108 | Kanna      | Ssvm                   |       1008 |  4678954567 | kanna@gmail.com   | Basketball   | 5-years    | Chennai    | Naismith College Coach of the Year |
+|      109 | Vimala     | Vidya vikas            |       1009 | 46789594112 | vimala@gmail.com  | Cricket      | 7-years    | Hydrabad   | Ranji                              |
+|      110 | Kani       | Ramakrishna college    |       1010 |  4678958764 | kani@gmail.com    | Football     | 9-years    | Bangalore  | UEFA                               |
++----------+------------+------------------------+------------+-------------+-------------------+--------------+------------+------------+------------------------------------+
+10 rows in set (0.01 sec)
+
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),coach_id int constraint-fk-academy foreign key(coach_id) references academy(coach_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-fk-academy foreign key(coach_id) references academy(coach_id)' at line 1
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),coach_id int constraint-fk-academy foreign key(coach_id) references academy(coach_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-fk-academy foreign key(coach_id) references academy(coach_id))' at line 1
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),coach_id int constraint-fk-coach_id foreign key(coach_id) references academy(coach_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-fk-coach_id foreign key(coach_id) references academy(coach_id))' at line 1
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),
+    -> couch_id int constraint fk_academy foreign key(couch_id) references academy(couch_id);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key(couch_id) references academy(couch_id)' at line 2
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),couch_id int constraint fk_academy foreign key(couch_id) references academy(couch_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'foreign key(couch_id) references academy(couch_id))' at line 1
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),couch_id int cONSTRAINT fk_academy FOREIGN KEY(couch_id) REFERENCES academy(couch_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGN KEY(couch_id) REFERENCES academy(couch_id))' at line 1
+mysql> create table players(pid int primary key,pname varchar(20),email varchar(30),mobno bigint,gender varchar(20),loc varchar(30),category varchar(30),couch_id int CONSTRAINT fk_academy FOREIGN KEY(couch_id) REFERENCES academy(couch_id));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FOREIGN KEY(couch_id) REFERENCES academy(couch_id))' at line 1
+mysql> CREATE TABLE players (
+    ->     pid INT PRIMARY KEY,
+    ->     pname VARCHAR(20),
+    ->     email VARCHAR(30),
+    ->     mobno BIGINT,
+    ->     gender VARCHAR(20),
+    ->     loc VARCHAR(30),
+    ->     category VARCHAR(30),
+    ->     couch_id INT,
+    ->     FOREIGN KEY (couch_id)
+    ->         REFERENCES academy(couch_id)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> show tables;
++------------------+
+| Tables_in_sports |
++------------------+
+| academy          |
+| players          |
++------------------+
+2 rows in set (0.00 sec)
+
+mysql> desc players;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| pid      | int         | NO   | PRI | NULL    |       |
+| pname    | varchar(20) | YES  |     | NULL    |       |
+| email    | varchar(30) | YES  |     | NULL    |       |
+| mobno    | bigint      | YES  |     | NULL    |       |
+| gender   | varchar(20) | YES  |     | NULL    |       |
+| loc      | varchar(30) | YES  |     | NULL    |       |
+| category | varchar(30) | YES  |     | NULL    |       |
+| couch_id | int         | YES  | MUL | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+mysql> alter table player add(Height int,Weight int,Rating int,Medical_condition varchar(50),secondary_contact bigint,Skill varchar(50),key_skill varchar(50)) after couch_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'after couch_id' at line 1
+mysql> alter table players add(Height int,Weight int,Rating int,Medical_condition varchar(50),secondary_contact bigint,Skill varchar(50),key_skill varchar(50));
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> show tables;
++------------------+
+| Tables_in_sports |
++------------------+
+| academy          |
+| players          |
++------------------+
+2 rows in set (0.00 sec)
+
+mysql> desc players;
++-------------------+-------------+------+-----+---------+-------+
+| Field             | Type        | Null | Key | Default | Extra |
++-------------------+-------------+------+-----+---------+-------+
+| pid               | int         | NO   | PRI | NULL    |       |
+| pname             | varchar(20) | YES  |     | NULL    |       |
+| email             | varchar(30) | YES  |     | NULL    |       |
+| mobno             | bigint      | YES  |     | NULL    |       |
+| gender            | varchar(20) | YES  |     | NULL    |       |
+| loc               | varchar(30) | YES  |     | NULL    |       |
+| category          | varchar(30) | YES  |     | NULL    |       |
+| couch_id          | int         | YES  | MUL | NULL    |       |
+| Height            | int         | YES  |     | NULL    |       |
+| Weight            | int         | YES  |     | NULL    |       |
+| Rating            | int         | YES  |     | NULL    |       |
+| Medical_condition | varchar(50) | YES  |     | NULL    |       |
+| secondary_contact | bigint      | YES  |     | NULL    |       |
+| Skill             | varchar(50) | YES  |     | NULL    |       |
+| key_skill         | varchar(50) | YES  |     | NULL    |       |
++-------------------+-------------+------+-----+---------+-------+
+15 rows in set (0.00 sec)
+
+mysql> insert into players values(1,"Ramya","ramya@gmail.com",9876543216,"f","Chennai","under-18",101,153,70,4,"c-section",4576879865,"Cricket","Bowler"),(2,"Dhanya","dhanya@gmail.com",8876543216,"f","Coimbatore","senior",102,150,40,5,"nill",9876879865,"Cricket","All-rounder"),(3,"Ram","ram@gmail.com",9843543216,"m","Bangalore","junior",103,152,60,3,"nill",7976879865,"Football","-"),
+    -> (4,"Arun","arun@gmail.com",9876543289,"m","Hydrabad","under-18",104,153,55,4,"low-bp",9976879865,"Cricket","Bowler"),
+    -> (5,"Ganesh","ganesh@gmail.com",9876543336,"m","Chennai","senior",105,151,62,5,"nil",8876879867,"Cricket","Batter"),
+    -> (6,"Prathushya","prathushya@gmail.com",9876543211,"f","Coimbatore","junior",106,153,72,4,"nill",9976879861,"Football","-"),
+    -> (7,"Havisha","havisha@gmail.com",9976543216,"f","Trichy","under-18",107,149,53,3,"nill",9576879869,"Cricket","Bowler"),
+    -> (8,"Geevitha","geevitha@gmail.com",9876544521,"f","Kanyakumari","senior",108,151,69,4,"high-bp",8976879865,"Cricket","Batting"),
+    -> (9,"Geetha","geetha@gmail.com",9876343210,"f","Bangalore","junior",109,161,65,5,"nill",9076879814,"Football","Fielder"),
+    -> (10,"Vijayan","vijayan@gmail.com",7876543217,"m","Hydrabad","under-18",110,159,56,4,"nill",8076879865,"Cricket","All rounder");
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> select * from players;
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+| pid | pname      | email                | mobno      | gender | loc         | category | couch_id | Height | Weight | Rating | Medical_condition | secondary_contact | Skill    | key_skill   |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+|   1 | Ramya      | ramya@gmail.com      | 9876543216 | f      | Chennai     | under-18 |      101 |    153 |     70 |      4 | c-section         |        4576879865 | Cricket  | Bowler      |
+|   2 | Dhanya     | dhanya@gmail.com     | 8876543216 | f      | Coimbatore  | senior   |      102 |    150 |     40 |      5 | nill              |        9876879865 | Cricket  | All-rounder |
+|   3 | Ram        | ram@gmail.com        | 9843543216 | m      | Bangalore   | junior   |      103 |    152 |     60 |      3 | nill              |        7976879865 | Football | -           |
+|   4 | Arun       | arun@gmail.com       | 9876543289 | m      | Hydrabad    | under-18 |      104 |    153 |     55 |      4 | low-bp            |        9976879865 | Cricket  | Bowler      |
+|   5 | Ganesh     | ganesh@gmail.com     | 9876543336 | m      | Chennai     | senior   |      105 |    151 |     62 |      5 | nil               |        8876879867 | Cricket  | Batter      |
+|   6 | Prathushya | prathushya@gmail.com | 9876543211 | f      | Coimbatore  | junior   |      106 |    153 |     72 |      4 | nill              |        9976879861 | Football | -           |
+|   7 | Havisha    | havisha@gmail.com    | 9976543216 | f      | Trichy      | under-18 |      107 |    149 |     53 |      3 | nill              |        9576879869 | Cricket  | Bowler      |
+|   8 | Geevitha   | geevitha@gmail.com   | 9876544521 | f      | Kanyakumari | senior   |      108 |    151 |     69 |      4 | high-bp           |        8976879865 | Cricket  | Batting     |
+|   9 | Geetha     | geetha@gmail.com     | 9876343210 | f      | Bangalore   | junior   |      109 |    161 |     65 |      5 | nill              |        9076879814 | Football | Fielder     |
+|  10 | Vijayan    | vijayan@gmail.com    | 7876543217 | m      | Hydrabad    | under-18 |      110 |    159 |     56 |      4 | nill              |        8076879865 | Cricket  | All rounder |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> desc players;
++-------------------+-------------+------+-----+---------+-------+
+| Field             | Type        | Null | Key | Default | Extra |
++-------------------+-------------+------+-----+---------+-------+
+| pid               | int         | NO   | PRI | NULL    |       |
+| pname             | varchar(20) | YES  |     | NULL    |       |
+| email             | varchar(30) | YES  |     | NULL    |       |
+| mobno             | bigint      | YES  |     | NULL    |       |
+| gender            | varchar(20) | YES  |     | NULL    |       |
+| loc               | varchar(30) | YES  |     | NULL    |       |
+| category          | varchar(30) | YES  |     | NULL    |       |
+| couch_id          | int         | YES  | MUL | NULL    |       |
+| Height            | int         | YES  |     | NULL    |       |
+| Weight            | int         | YES  |     | NULL    |       |
+| Rating            | int         | YES  |     | NULL    |       |
+| Medical_condition | varchar(50) | YES  |     | NULL    |       |
+| secondary_contact | bigint      | YES  |     | NULL    |       |
+| Skill             | varchar(50) | YES  |     | NULL    |       |
+| key_skill         | varchar(50) | YES  |     | NULL    |       |
++-------------------+-------------+------+-----+---------+-------+
+15 rows in set (0.00 sec)
+
+mysql> desc academy;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| couch_id     | int         | NO   | PRI | NULL    |       |
+| couch_name   | varchar(20) | YES  |     | NULL    |       |
+| academy_name | varchar(70) | YES  |     | NULL    |       |
+| academy_id   | int         | YES  |     | NULL    |       |
+| coach_mob    | bigint      | YES  |     | NULL    |       |
+| coach_email  | varchar(30) | YES  |     | NULL    |       |
+| sport_skills | varchar(50) | YES  |     | NULL    |       |
+| experience   | varchar(30) | YES  |     | NULL    |       |
+| location     | varchar(30) | YES  |     | NULL    |       |
+| achievements | varchar(50) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> select * from players;
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+| pid | pname      | email                | mobno      | gender | loc         | category | couch_id | Height | Weight | Rating | Medical_condition | secondary_contact | Skill    | key_skill   |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+|   1 | Ramya      | ramya@gmail.com      | 9876543216 | f      | Chennai     | under-18 |      101 |    153 |     70 |      4 | c-section         |        4576879865 | Cricket  | Bowler      |
+|   2 | Dhanya     | dhanya@gmail.com     | 8876543216 | f      | Coimbatore  | senior   |      102 |    150 |     40 |      5 | nill              |        9876879865 | Cricket  | All-rounder |
+|   3 | Ram        | ram@gmail.com        | 9843543216 | m      | Bangalore   | junior   |      103 |    152 |     60 |      3 | nill              |        7976879865 | Football | -           |
+|   4 | Arun       | arun@gmail.com       | 9876543289 | m      | Hydrabad    | under-18 |      104 |    153 |     55 |      4 | low-bp            |        9976879865 | Cricket  | Bowler      |
+|   5 | Ganesh     | ganesh@gmail.com     | 9876543336 | m      | Chennai     | senior   |      105 |    151 |     62 |      5 | nil               |        8876879867 | Cricket  | Batter      |
+|   6 | Prathushya | prathushya@gmail.com | 9876543211 | f      | Coimbatore  | junior   |      106 |    153 |     72 |      4 | nill              |        9976879861 | Football | -           |
+|   7 | Havisha    | havisha@gmail.com    | 9976543216 | f      | Trichy      | under-18 |      107 |    149 |     53 |      3 | nill              |        9576879869 | Cricket  | Bowler      |
+|   8 | Geevitha   | geevitha@gmail.com   | 9876544521 | f      | Kanyakumari | senior   |      108 |    151 |     69 |      4 | high-bp           |        8976879865 | Cricket  | Batting     |
+|   9 | Geetha     | geetha@gmail.com     | 9876343210 | f      | Bangalore   | junior   |      109 |    161 |     65 |      5 | nill              |        9076879814 | Football | Fielder     |
+|  10 | Vijayan    | vijayan@gmail.com    | 7876543217 | m      | Hydrabad    | under-18 |      110 |    159 |     56 |      4 | nill              |        8076879865 | Cricket  | All rounder |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> select * from academy;
++----------+------------+------------------------+------------+-------------+-------------------+--------------+------------+------------+------------------------------------+
+| couch_id | couch_name | academy_name           | academy_id | coach_mob   | coach_email       | sport_skills | experience | location   | achievements                       |
++----------+------------+------------------------+------------+-------------+-------------------+--------------+------------+------------+------------------------------------+
+|      101 | Mani       | Sri krishna            |       1001 |  4678959444 | mani@gmail.com    | Cricket      | 5-years    | Chennai    | Ranji                              |
+|      102 | Vimal      | Ssvm                   |       1002 |  1234567891 | vimal@gmail.com   | Football     | 7-years    | Hydrabad   | Johan cruyff                       |
+|      103 | Kanmani    | Bharadhiyar university |       1003 |  7878959444 | kanmani@gmail.com | Basketball   | 15-years   | Bangalore  | Red Auerbach Trophy                |
+|      104 | Mala       | Karpagam university    |       1004 |  4646959444 | mala@gmail.com    | Cricket      | 10-years   | Chennai    | Dronacharya Award                  |
+|      105 | Kala       | Rathnam institutions   |       1005 |  4678955444 | kala@gmail.com    | Volleyball   | 7-years    | Coimbatore | Dronacharya Award                  |
+|      106 | Rani       | Govt arts college      |       1006 |  4678959489 | rani@gmail.com    | Football     | 12-years   | Trichy     | AFCA                               |
+|      107 | Ravi       | Sri krishna            |       1007 |  4678959432 | ravi@gmail.com    | Cricket      | 9-years    | Coimbatore | TNPL                               |
+|      108 | Kanna      | Ssvm                   |       1008 |  4678954567 | kanna@gmail.com   | Basketball   | 5-years    | Chennai    | Naismith College Coach of the Year |
+|      109 | Vimala     | Vidya vikas            |       1009 | 46789594112 | vimala@gmail.com  | Cricket      | 7-years    | Hydrabad   | Ranji                              |
+|      110 | Kani       | Ramakrishna college    |       1010 |  4678958764 | kani@gmail.com    | Football     | 9-years    | Bangalore  | UEFA                               |
++----------+------------+------------------------+------------+-------------+-------------------+--------------+------------+------------+------------------------------------+
+10 rows in set (0.00 sec)
+
+mysql> alter table players modify gender char; 
+Query OK, 10 rows affected (0.09 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> alter table players rename column couch_id to coach_id;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from players where Height>152;
++-----+------------+----------------------+------------+--------+------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+| pid | pname      | email                | mobno      | gender | loc        | category | coach_id | Height | Weight | Rating | Medical_condition | secondary_contact | Skill    | key_skill   |
++-----+------------+----------------------+------------+--------+------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+|   1 | Ramya      | ramya@gmail.com      | 9876543216 | f      | Chennai    | under-18 |      101 |    153 |     70 |      4 | c-section         |        4576879865 | Cricket  | Bowler      |
+|   4 | Arun       | arun@gmail.com       | 9876543289 | m      | Hydrabad   | under-18 |      104 |    153 |     55 |      4 | low-bp            |        9976879865 | Cricket  | Bowler      |
+|   6 | Prathushya | prathushya@gmail.com | 9876543211 | f      | Coimbatore | junior   |      106 |    153 |     72 |      4 | nill              |        9976879861 | Football | -           |
+|   9 | Geetha     | geetha@gmail.com     | 9876343210 | f      | Bangalore  | junior   |      109 |    161 |     65 |      5 | nill              |        9076879814 | Football | Fielder     |
+|  10 | Vijayan    | vijayan@gmail.com    | 7876543217 | m      | Hydrabad   | under-18 |      110 |    159 |     56 |      4 | nill              |        8076879865 | Cricket  | All rounder |
++-----+------------+----------------------+------------+--------+------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+5 rows in set (0.01 sec)
+
+mysql> select * from players where weight>60;
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-----------+
+| pid | pname      | email                | mobno      | gender | loc         | category | coach_id | Height | Weight | Rating | Medical_condition | secondary_contact | Skill    | key_skill |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-----------+
+|   1 | Ramya      | ramya@gmail.com      | 9876543216 | f      | Chennai     | under-18 |      101 |    153 |     70 |      4 | c-section         |        4576879865 | Cricket  | Bowler    |
+|   5 | Ganesh     | ganesh@gmail.com     | 9876543336 | m      | Chennai     | senior   |      105 |    151 |     62 |      5 | nil               |        8876879867 | Cricket  | Batter    |
+|   6 | Prathushya | prathushya@gmail.com | 9876543211 | f      | Coimbatore  | junior   |      106 |    153 |     72 |      4 | nill              |        9976879861 | Football | -         |
+|   8 | Geevitha   | geevitha@gmail.com   | 9876544521 | f      | Kanyakumari | senior   |      108 |    151 |     69 |      4 | high-bp           |        8976879865 | Cricket  | Batting   |
+|   9 | Geetha     | geetha@gmail.com     | 9876343210 | f      | Bangalore   | junior   |      109 |    161 |     65 |      5 | nill              |        9076879814 | Football | Fielder   |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from players where gender='f';
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+| pid | pname      | email                | mobno      | gender | loc         | category | coach_id | Height | Weight | Rating | Medical_condition | secondary_contact | Skill    | key_skill   |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+|   1 | Ramya      | ramya@gmail.com      | 9876543216 | f      | Chennai     | under-18 |      101 |    153 |     70 |      4 | c-section         |        4576879865 | Cricket  | Bowler      |
+|   2 | Dhanya     | dhanya@gmail.com     | 8876543216 | f      | Coimbatore  | senior   |      102 |    150 |     40 |      5 | nill              |        9876879865 | Cricket  | All-rounder |
+|   6 | Prathushya | prathushya@gmail.com | 9876543211 | f      | Coimbatore  | junior   |      106 |    153 |     72 |      4 | nill              |        9976879861 | Football | -           |
+|   7 | Havisha    | havisha@gmail.com    | 9976543216 | f      | Trichy      | under-18 |      107 |    149 |     53 |      3 | nill              |        9576879869 | Cricket  | Bowler      |
+|   8 | Geevitha   | geevitha@gmail.com   | 9876544521 | f      | Kanyakumari | senior   |      108 |    151 |     69 |      4 | high-bp           |        8976879865 | Cricket  | Batting     |
+|   9 | Geetha     | geetha@gmail.com     | 9876343210 | f      | Bangalore   | junior   |      109 |    161 |     65 |      5 | nill              |        9076879814 | Football | Fielder     |
++-----+------------+----------------------+------------+--------+-------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-------------+
+6 rows in set (0.01 sec)
+
+mysql> select * from players where category='junior';
++-----+------------+----------------------+------------+--------+------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-----------+
+| pid | pname      | email                | mobno      | gender | loc        | category | coach_id | Height | Weight | Rating | Medical_condition | secondary_contact | Skill    | key_skill |
++-----+------------+----------------------+------------+--------+------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-----------+
+|   3 | Ram        | ram@gmail.com        | 9843543216 | m      | Bangalore  | junior   |      103 |    152 |     60 |      3 | nill              |        7976879865 | Football | -         |
+|   6 | Prathushya | prathushya@gmail.com | 9876543211 | f      | Coimbatore | junior   |      106 |    153 |     72 |      4 | nill              |        9976879861 | Football | -         |
+|   9 | Geetha     | geetha@gmail.com     | 9876343210 | f      | Bangalore  | junior   |      109 |    161 |     65 |      5 | nill              |        9076879814 | Football | Fielder   |
++-----+------------+----------------------+------------+--------+------------+----------+----------+--------+--------+--------+-------------------+-------------------+----------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select * from academy where location='chennai';
++----------+------------+---------------------+------------+------------+-----------------+--------------+------------+----------+------------------------------------+
+| couch_id | couch_name | academy_name        | academy_id | coach_mob  | coach_email     | sport_skills | experience | location | achievements                       |
++----------+------------+---------------------+------------+------------+-----------------+--------------+------------+----------+------------------------------------+
+|      101 | Mani       | Sri krishna         |       1001 | 4678959444 | mani@gmail.com  | Cricket      | 5-years    | Chennai  | Ranji                              |
+|      104 | Mala       | Karpagam university |       1004 | 4646959444 | mala@gmail.com  | Cricket      | 10-years   | Chennai  | Dronacharya Award                  |
+|      108 | Kanna      | Ssvm                |       1008 | 4678954567 | kanna@gmail.com | Basketball   | 5-years    | Chennai  | Naismith College Coach of the Year |
++----------+------------+---------------------+------------+------------+-----------------+--------------+------------+----------+------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT 
+    ->     p.pname,
+    ->     a.couch_name AS coach_name,
+    ->     a.academy_name,
+    ->     a.coach_mob,
+    ->     a.location
+    -> FROM players p
+    -> INNER JOIN academy a
+    ->     ON p.couch_id = a.couch_id;
+ERROR 1054 (42S22): Unknown column 'p.couch_id' in 'on clause'
+mysql>     SELECT
+    ->     p.pname,
+    ->     a.couch_name AS coach_name,
+    ->     a.academy_name,
+    ->     a.coach_mob,
+    ->     a.location
+    -> FROM players p
+    -> INNER JOIN academy a
+    ->     ON p.coach_id = a.couch_id;
++------------+------------+------------------------+-------------+------------+
+| pname      | coach_name | academy_name           | coach_mob   | location   |
++------------+------------+------------------------+-------------+------------+
+| Ramya      | Mani       | Sri krishna            |  4678959444 | Chennai    |
+| Dhanya     | Vimal      | Ssvm                   |  1234567891 | Hydrabad   |
+| Ram        | Kanmani    | Bharadhiyar university |  7878959444 | Bangalore  |
+| Arun       | Mala       | Karpagam university    |  4646959444 | Chennai    |
+| Ganesh     | Kala       | Rathnam institutions   |  4678955444 | Coimbatore |
+| Prathushya | Rani       | Govt arts college      |  4678959489 | Trichy     |
+| Havisha    | Ravi       | Sri krishna            |  4678959432 | Coimbatore |
+| Geevitha   | Kanna      | Ssvm                   |  4678954567 | Chennai    |
+| Geetha     | Vimala     | Vidya vikas            | 46789594112 | Hydrabad   |
+| Vijayan    | Kani       | Ramakrishna college    |  4678958764 | Bangalore  |
++------------+------------+------------------------+-------------+------------+
+10 rows in set (0.00 sec)
+
+mysql> notee;

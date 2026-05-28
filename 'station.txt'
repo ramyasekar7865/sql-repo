@@ -1,0 +1,79 @@
+mysql> show databses;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'databses' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| city               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sample             |
+| soports            |
+| sports             |
+| sys                |
+| world              |
++--------------------+
+10 rows in set (0.00 sec)
+
+mysql> create database station;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use station;
+Database changed
+mysql> create table station(id int,city varchar(21),state varchar(2),latitude_north decimal,longitude_west decimal);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> insert into station values(1,"New York","NY",40.7128, -74.0060),(2,"Jersey city","NJ",40.7178, -74.0431),(3,"Trenton","NJ",40.2204, -74.7640),(4,"Los Angeles","CA",34.0522, -118.2437),(5,"San Diego","CA", 32.7157, -117.1611),(6,"Newark","NJ",40.7357, -74.1724);
+Query OK, 6 rows affected, 12 warnings (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 12
+
+mysql> select Distinct city from station where id%2=0 order by city;
++-------------+
+| city        |
++-------------+
+| Jersey city |
+| Los Angeles |
+| Newark      |
++-------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from station where state=nj;
+ERROR 1054 (42S22): Unknown column 'nj' in 'where clause'
+mysql> select * from station where state="NJ";
++------+-------------+-------+----------------+----------------+
+| id   | city        | state | latitude_north | longitude_west |
++------+-------------+-------+----------------+----------------+
+|    2 | Jersey city | NJ    |             41 |            -74 |
+|    3 | Trenton     | NJ    |             40 |            -75 |
+|    6 | Newark      | NJ    |             41 |            -74 |
++------+-------------+-------+----------------+----------------+
+3 rows in set (0.01 sec)
+
+mysql> desc station;
++----------------+---------------+------+-----+---------+-------+
+| Field          | Type          | Null | Key | Default | Extra |
++----------------+---------------+------+-----+---------+-------+
+| id             | int           | YES  |     | NULL    |       |
+| city           | varchar(21)   | YES  |     | NULL    |       |
+| state          | varchar(2)    | YES  |     | NULL    |       |
+| latitude_north | decimal(10,0) | YES  |     | NULL    |       |
+| longitude_west | decimal(10,0) | YES  |     | NULL    |       |
++----------------+---------------+------+-----+---------+-------+
+5 rows in set (0.02 sec)
+
+mysql> select * from station;
++------+-------------+-------+----------------+----------------+
+| id   | city        | state | latitude_north | longitude_west |
++------+-------------+-------+----------------+----------------+
+|    1 | New York    | NY    |             41 |            -74 |
+|    2 | Jersey city | NJ    |             41 |            -74 |
+|    3 | Trenton     | NJ    |             40 |            -75 |
+|    4 | Los Angeles | CA    |             34 |           -118 |
+|    5 | San Diego   | CA    |             33 |           -117 |
+|    6 | Newark      | NJ    |             41 |            -74 |
++------+-------------+-------+----------------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> notee;
